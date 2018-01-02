@@ -4,6 +4,8 @@ Completion is usually triggered by the `tab` key and can be used to complete com
 
 You can easily write your own completer, but JLine provides a few builtin completers that might be of use.
 
+# Builtin completers 
+
 ## AggregateCompleter
 
 [AggregateCompleter]() combines zero or more completers.
@@ -89,33 +91,25 @@ completer = new TreeCompleter(
         node("Option3")));
 ```
 
-### Completion options
+# Customization
 
-COMPLETE_IN_WORD
-AUTO_GROUP
-AUTO_MENU
-AUTO_LIST
-RECOGNIZE_EXACT
-GROUP
-CASE_SENSITIVE
-LIST_AMBIGUOUS
-LIST_PACKED
-LIST_ROWS_FIRST
-MENU_COMPLETE
+## Completion options
 
-### Completion variables
+- INSERT_TAB specifies if hitting `<tab>` at the beginning of the line will insert a tab or trigger completion
+- COMPLETE_IN_WORD
+- AUTO_GROUP
+- AUTO_MENU
+- AUTO_LIST
+- RECOGNIZE_EXACT
+- GROUP
+- CASE_SENSITIVE
+- LIST_AMBIGUOUS
+- LIST_PACKED
+- LIST_ROWS_FIRST
+- MENU_COMPLETE
+
+## Completion variables
 
 - DISABLE_COMPLETION
 - LIST_MAX
 
-If you use a `TreeCompleter`, and you want all of the top-level node values to be displayed, thereby displaying the available commands, when the user's first keypress is a tab,
-call `unsetOpt` on the `LineReader` as shown:
-```java
-LineReader reader = LineReaderBuilder().builder()
-    .terminal(terminal)
-    .completer(treeCompleter)
-    .parser(parser)
-    .build();
-
-reader.unsetOpt(LineReader.Option.INSERT_TAB);
-```
