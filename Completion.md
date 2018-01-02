@@ -91,25 +91,30 @@ completer = new TreeCompleter(
         node("Option3")));
 ```
 
+## Completer
+
+The [Completer](https://static.javadoc.io/org.jline/jline/3.5.1/org/jline/builtins/Completers.Completer.html) can be used to provide a full-blown completer based on a [CompletionEnvironment](https://static.javadoc.io/org.jline/jline/3.5.1/org/jline/builtins/Completers.CompletionEnvironment.html) implementation which itself associate a command with a [CompletionData](https://static.javadoc.io/org.jline/jline/3.5.1/org/jline/builtins/Completers.CompletionData.html) object.
+
+An example of the `Completer` usage can be found in the [gogo/jline integration](https://github.com/apache/felix/blob/trunk/gogo/jline/src/main/java/org/apache/felix/gogo/jline/Shell.java#L318-L345) which allows [adding completion](https://github.com/apache/felix/blob/trunk/gogo/jline/src/main/resources/gosh_profile#L92-L101) easily at runtime using the built-in scripting langage.
+
 # Customization
 
 ## Completion options
 
-- INSERT_TAB specifies if hitting `<tab>` at the beginning of the line will insert a tab or trigger completion
-- COMPLETE_IN_WORD
-- AUTO_GROUP
-- AUTO_MENU
-- AUTO_LIST
-- RECOGNIZE_EXACT
-- GROUP
-- CASE_SENSITIVE
-- LIST_AMBIGUOUS
-- LIST_PACKED
-- LIST_ROWS_FIRST
-- MENU_COMPLETE
+- [INSERT_TAB](https://static.javadoc.io/org.jline/jline/3.5.1/org/jline/reader/LineReader.Option.html#INSERT_TAB) specifies if hitting `<tab>` at the beginning of the line will insert a tab or trigger completion
+- [COMPLETE_IN_WORD](https://static.javadoc.io/org.jline/jline/3.5.1/org/jline/reader/LineReader.Option.html#COMPLETE_IN_WORD) 
+- [AUTO_GROUP](https://static.javadoc.io/org.jline/jline/3.5.1/org/jline/reader/LineReader.Option.html#AUTO_GROUP) 
+- [AUTO_MENU](https://static.javadoc.io/org.jline/jline/3.5.1/org/jline/reader/LineReader.Option.html#AUTO_MENU) 
+- [AUTO_LIST](https://static.javadoc.io/org.jline/jline/3.5.1/org/jline/reader/LineReader.Option.html#AUTO_LIST) 
+- [RECOGNIZE_EXACT](https://static.javadoc.io/org.jline/jline/3.5.1/org/jline/reader/LineReader.Option.html#RECOGNIZE_EXACT) 
+- [GROUP](https://static.javadoc.io/org.jline/jline/3.5.1/org/jline/reader/LineReader.Option.html#GROUP) 
+- [CASE_SENSITIVE](https://static.javadoc.io/org.jline/jline/3.5.1/org/jline/reader/LineReader.Option.html#CASE_SENSITIVE) 
+- [LIST_AMBIGUOUS](https://static.javadoc.io/org.jline/jline/3.5.1/org/jline/reader/LineReader.Option.html#LIST_AMBIGUOUS) 
+- [LIST_PACKED](https://static.javadoc.io/org.jline/jline/3.5.1/org/jline/reader/LineReader.Option.html#LIST_PACKED) 
+- [LIST_ROWS_FIRST](https://static.javadoc.io/org.jline/jline/3.5.1/org/jline/reader/LineReader.Option.html#LIST_ROWS_FIRST) 
+- [MENU_COMPLETE](https://static.javadoc.io/org.jline/jline/3.5.1/org/jline/reader/LineReader.Option.html#INSERT_TAB) 
 
 ## Completion variables
 
-- DISABLE_COMPLETION
-- LIST_MAX
-
+- [DISABLE_COMPLETION](https://static.javadoc.io/org.jline/jline/3.5.1/org/jline/reader/LineReader.html#DISABLE_COMPLETION)
+- [LIST_MAX](https://static.javadoc.io/org.jline/jline/3.5.1/org/jline/reader/LineReader.html#LIST_MAX)
