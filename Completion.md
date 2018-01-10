@@ -8,7 +8,7 @@ You can easily write your own completer, but JLine provides a few builtin comple
 
 ## AggregateCompleter
 
-[AggregateCompleter]() combines zero or more completers.
+[AggregateCompleter](https://static.javadoc.io/org.jline/jline/3.5.1/org/jline/reader/impl/completer/AggregateCompleter.html) combines zero or more completers.
 
 ```java
 completer = new AggregateCompleter(completer1, completer2);
@@ -16,7 +16,7 @@ completer = new AggregateCompleter(completer1, completer2);
 
 ## ArgumentCompleter
 
-[ArgumentCompleter]() invokes a child completer, so individual completers do not need to know about argument parsing semantics.
+[ArgumentCompleter](https://static.javadoc.io/org.jline/jline/3.5.1/org/jline/reader/impl/completer/ArgumentCompleter.html) invokes a child completer, so individual completers do not need to know about argument parsing semantics.
 
 ```java
 completer = new ArgumentCompleter(
@@ -24,6 +24,8 @@ completer = new ArgumentCompleter(
                 new StringsCompleter("foo"),
                 new StringsCompleter("ree"));
 ```
+
+Each completer will be used to complete the n-th word on the command line.  Whether the first completers do need to match or not is controlled by the `setStrict` method.  The last completer is used if the index of the word being completer is greater than the number of completers.  In order to not complete the last words, the `NullCompleter` can be used.
 
 ## File completers
 
