@@ -23,19 +23,24 @@ autopairWidgets.enable();
 
 1. It inserts matching pairs (by default, that means brackets, quotes and
    spaces):
+
    e.g. `echo |` => <kbd>"</kbd> => `echo "|"`
 
 2. It skips over matched pairs:
+
    e.g. `cat ./*.{py,rb|}` => <kbd>}</kbd> => `cat ./*.{py,rb}|`
 
 3. It auto-deletes pairs on backspace:
+
    e.g. `git commit -m "|"` => <kbd>backspace</kbd> => `git commit -m |`
 
 4. And does all of the above only when it makes sense to do so. e.g. when the
    pair is balanced and when the cursor isn't next to a boundary character:
+
    e.g. `echo "|""` => <kbd>backspace</kbd> => `echo |""` (doesn't aggressively eat up too many quotes)
 
 5. Spaces between brackets are expanded and contracted.
+
    e.g. `echo [|]` => <kbd>space</kbd> => `echo [ | ]` => <kbd>backspace</kbd> => `echo [|]`
 
 **Note:** *In above examples cursor position is marked as |.*
