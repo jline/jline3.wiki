@@ -82,6 +82,7 @@ tailtipWidgets.enable();
 #### Usage
 
 As you type commands, you will see a completion offered after the cursor in a muted gray color and argument/option description on status pane.
+
 Command line tab completion works as normal.
 
 #### Configuration
