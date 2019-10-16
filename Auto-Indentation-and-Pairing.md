@@ -1,4 +1,3 @@
-# Auto Indentation and Pairing
 
 ## AutopairWidgets
 A simple plugin that auto-closes, deletes and skips over matching delimiters in
