@@ -1,5 +1,3 @@
-# Autosuggestions
-
 ## AutosuggestionWidgets
 
 _[Fish](http://fishshell.com/)-like autosuggestions for JLine._
@@ -8,7 +6,7 @@ It suggests commands as you type based on command history.
 
 <a href="https://asciinema.org/a/274582?t=10" target="_blank"><img src="https://asciinema.org/a/274582.png" width="800" /></a>
 
-*Note:* Because 'a muted gray color' was not rendered correctly by asciinema the suggestions on above recording are colered in 'magenta'. 
+*Note:* Because 'a muted gray color' was not rendered correctly by asciinema the suggestions on above recording are colored in 'magenta'. 
 
 #### Java
 
@@ -44,7 +42,7 @@ It suggests commands as you type based on command completer data and/or command 
 
 <a href="https://asciinema.org/a/274600?t=15" target="_blank"><img src="https://asciinema.org/a/274600.png" width="400" /></a>
 
-*Note:* Because 'a muted gray color' was not rendered correctly by asciinema the suggestions on above recording are colered in 'magenta'. 
+*Note:* Because 'a muted gray color' was not rendered correctly by asciinema the suggestions on above recording are colored in 'magenta'. 
 
 #### Java
 
