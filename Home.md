@@ -8,7 +8,8 @@ JLine is distributed under the [BSD License](http://www.opensource.org/licenses/
 
 ## Demos
 
-* [Widgets and Keymaps](Demo%20Widgets%20and%20Keymaps)
+* [Autosuggestions](../Demos#autosuggestions)
+* [Auto Indentation](../Demos#auto-indentation)
 
 ## Documentation
 
