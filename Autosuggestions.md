@@ -54,19 +54,19 @@ LineReader reader = LineReaderBuilder.builder()
                     .build();
 Map<String, CmdDesc> tailTips = new HashMap<>();
 Map<String, List<AttributedString>> widgetOpts = new HashMap<>();
-widgetOpts.put("main", Arrays.asList(new AttributedString("widget -N new-widget [function-name]")
-                                   , new AttributedString("widget -D widget ...")
-                                   , new AttributedString("widget -A old-widget new-widget")
-                                   , new AttributedString("widget -U string ...")
-                                   , new AttributedString("widget -l [options]")
-               ));
+List<AttributedString> mainDesc = Arrays.asList(new AttributedString("widget -N new-widget [function-name]")
+                                        , new AttributedString("widget -D widget ...")
+                                        , new AttributedString("widget -A old-widget new-widget")
+                                        , new AttributedString("widget -U string ...")
+                                        , new AttributedString("widget -l [options]")
+                       );
 widgetOpts.put("-N", Arrays.asList(new AttributedString("Create new widget")));
 widgetOpts.put("-D", Arrays.asList(new AttributedString("Delete widgets")));
 widgetOpts.put("-A", Arrays.asList(new AttributedString("Create alias to widget")));
 widgetOpts.put("-U", Arrays.asList(new AttributedString("Push characters to the stack")));
 widgetOpts.put("-l", Arrays.asList(new AttributedString("List user-defined widgets")));
 
-tailTips.put("widget", new CmdDesc(ArgDesc.doArgNames(Arrays.asList("[pN...]")), widgetOpts));
+tailTips.put("widget", new CmdDesc(mainDesc, ArgDesc.doArgNames(Arrays.asList("[pN...]")), widgetOpts));
 ....
 ....
 ....
@@ -91,6 +91,8 @@ Suggestions type can be configured using constructor parameter `tipType`:
 1. `COMPLETER` Tab completions are displayed below command line. No suggestions are displayed after cursor.
 2.  `TAIL_TIP` Argument suggestions are displayed after cursor. No tab completions are displayed.
 3. `COMBINED` Argument suggestions are shown if available otherwise tab completions are displayed.
+
+The maximum number of completer suggestions displayed can be controlled by JLine variable `list-max`.
 
 For example creating TailTipWidgets as
 ```java
