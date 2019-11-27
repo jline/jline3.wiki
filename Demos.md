@@ -4,7 +4,7 @@ It suggests commands as you type based on command completer data and/or command 
 
 <a href="https://asciinema.org/a/274600?t=15" target="_blank"><img src="https://asciinema.org/a/274600.png" width="400" /></a>
 
-Details, see [Autosuggestions](../Autosuggestions)
+Details, see [Autosuggestions](Autosuggestions)
 
 ## REPL Support
 
@@ -12,4 +12,4 @@ JLine prints command/method descriptions and syntax errors on status bar. In add
 
 <a href="https://asciinema.org/a/281827?t=10" target="_blank"><img src="https://asciinema.org/a/281827.png" width="400" /></a>
 
-Details, see [REPL Support](../REPL-Support)
+Details, see [REPL Support](REPL-Support)
