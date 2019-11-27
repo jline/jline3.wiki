@@ -19,9 +19,6 @@ builtins.setLineReader(reader);
 while (true) {
     try {
         String line = reader.readLine(prompt, rightPrompt, (MaskingCallback) null, null);
-        .....
-        .....
-        .....
         ParsedLine pl = reader.getParser().parse(line, 0);
         String[] argv = pl.words().subList(1, pl.words().size()).toArray(new String[0]);
         String cmd = Parser.getCommand(pl.word());
