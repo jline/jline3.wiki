@@ -6,12 +6,16 @@ Both `nano` and `less` commands can be customized using [nanorc](https://www.nan
 ```java
 ConfigurationPath configPath = new ConfigurationPath(Paths.get("/pub/myApp"),   // application-wide settings
                        Paths.get(System.getProperty("user.home"), ".myApp"));   // user-specific settings
+Builtins builtins = new Builtins(Paths.get(""), configPath, null);
+SystemCompleter systemCompleter = builtins.compileCompleters();
+systemCompleter.compile();
 
 LineReader reader = LineReaderBuilder.builder()
                     .terminal(terminal)
-                    .completer(completer)
+                    .completer(systemCompleter)
                     .parser(parser)
                     .build();
+builtins.setLineReader(reader);
 while (true) {
     try {
         String line = reader.readLine(prompt, rightPrompt, (MaskingCallback) null, null);
@@ -20,17 +24,9 @@ while (true) {
         .....
         ParsedLine pl = reader.getParser().parse(line, 0);
         String[] argv = pl.words().subList(1, pl.words().size()).toArray(new String[0]);
-        if ("nano".equals(pl.word())) {
-            Commands.nano(terminal, System.out, System.err,
-                                Paths.get(""),
-                                argv,
-                                configPath);
-        }
-        else if ("less".equals(pl.word())) {
-            Commands.less(terminal, System.in, System.out, System.err,
-                                Paths.get(""),
-                                argv,
-                                configPath);
+        String cmd = Parser.getCommand(pl.word());
+        if (builtins.hasCommand(cmd)) {
+            builtins.execute(cmd, argv, System.in, System.out, System.err);
         }
         .....
         .....
@@ -72,7 +68,7 @@ set historylog search.log
 
 ### Syntax highlight
 
-JLine nanorc syntax highlighter works with standard nanorc [syntaxfiles](https://github.com/scopatz/nanorc). 
+JLine nanorc [SyntaxHighlighter](../Highlighting-and-parsing#nano-syntaxhighlighter) works with standard nanorc [syntaxfiles](https://github.com/scopatz/nanorc). 
 
 JLine supported keywords: the **syntax**, **color**, and **icolor** are used to define syntax highlighting rules for different text patterns. Other nanorc keywords are quietly ignored.
 
