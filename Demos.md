@@ -6,8 +6,10 @@ It suggests commands as you type based on command completer data and/or command 
 
 Details, see [Autosuggestions](../Autosuggestions)
 
-## Auto Indentation
+## REPL Support
 
-<a href="https://asciinema.org/a/274728?t=10" target="_blank"><img src="https://asciinema.org/a/274728.png" width="400" /></a>
+JLine prints command/method descriptions and syntax errors on status bar. In addition, the location of the error in the input area is highlighted.
 
-Details, see [Auto Indentation and Pairing](../Auto-Indentation-and-Pairing)
+<a href="https://asciinema.org/a/281827?t=10" target="_blank"><img src="https://asciinema.org/a/281827.png" width="400" /></a>
+
+Details, see [REPL Support](../REPL-Support)
