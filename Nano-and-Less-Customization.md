@@ -68,7 +68,7 @@ set historylog search.log
 
 ### Syntax highlight
 
-JLine nanorc [SyntaxHighlighter](../Highlighting-and-parsing#nano-syntaxhighlighter) works with standard nanorc [syntaxfiles](https://github.com/scopatz/nanorc). 
+JLine nanorc [SyntaxHighlighter](Highlighting-and-parsing#nano-syntaxhighlighter) works with standard nanorc [syntaxfiles](https://github.com/scopatz/nanorc). 
 
 JLine supported keywords: the **syntax**, **color**, and **icolor** are used to define syntax highlighting rules for different text patterns. Other nanorc keywords are quietly ignored.
 
