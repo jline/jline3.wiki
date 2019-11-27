@@ -4,11 +4,11 @@ The `LineReader` can be given an implementation of the [Highlighter](https://sta
 
 ## DefaultHighlighter
 
-`DefaultHighlighter` is JLine provided implementation of `Highlighter` interface.
+[DefaultHighlighter](https://static.javadoc.io/org.jline/jline/3.13.1/org/jline/reader/impl/DefaultHighlighter.html) is JLine provided implementation of `Highlighter` interface.
 
 ## Nano SyntaxHighlighter
 
-`SyntaxHighlighter` is a JLine implementation of [nanorc](https://www.nano-editor.org/dist/latest/nanorc.5.html) syntax highlighter that works with standard nanorc [syntaxfiles](https://github.com/scopatz/nanorc). 
+[SyntaxHighlighter](https://static.javadoc.io/org.jline/jline/3.13.1/org/jline/builtins/Nano.SyntaxHighlighter.html) is a JLine implementation of [nanorc](https://www.nano-editor.org/dist/latest/nanorc.5.html) syntax highlighter that works with standard nanorc [syntaxfiles](https://github.com/scopatz/nanorc). 
 
 JLine supported keywords: the **syntax**, **color**, and **icolor** are used to define syntax highlighting rules for different text patterns. Other nanorc keywords are quietly ignored.
 
