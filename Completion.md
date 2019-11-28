@@ -1,5 +1,5 @@
 Completion is one key feature of JLine.
-Completion is usually triggered by the `tab` key and can be used to complete commands, options or parameters.  The `LineReader` can be given an implementation of the [Completer](https://static.javadoc.io/org.jline/jline/3.5.1/org/jline/reader/Completer.html) interface which is responsible for returning list of completion [Candidate](https://static.javadoc.io/org.jline/jline/3.5.1/org/jline/reader/Candidate.html). 
+Completion is usually triggered by the `tab` key and can be used to complete commands, options or parameters.  The `LineReader` can be given an implementation of the [Completer](https://static.javadoc.io/org.jline/jline/3.13.2/org/jline/reader/Completer.html) interface which is responsible for returning list of completion [Candidate](https://static.javadoc.io/org.jline/jline/3.13.2/org/jline/reader/Candidate.html). 
 `Completer`s can be combined into a hierarchy to actually form a complete completion system.
 
 You can easily write your own completer, but JLine provides a few builtin completers that might be of use.
@@ -8,7 +8,7 @@ You can easily write your own completer, but JLine provides a few builtin comple
 
 ## AggregateCompleter
 
-[AggregateCompleter](https://static.javadoc.io/org.jline/jline/3.5.1/org/jline/reader/impl/completer/AggregateCompleter.html) combines zero or more completers.
+[AggregateCompleter](https://static.javadoc.io/org.jline/jline/3.13.2/org/jline/reader/impl/completer/AggregateCompleter.html) combines zero or more completers.
 
 ```java
 completer = new AggregateCompleter(completer1, completer2);
@@ -16,7 +16,7 @@ completer = new AggregateCompleter(completer1, completer2);
 
 ## ArgumentCompleter
 
-[ArgumentCompleter](https://static.javadoc.io/org.jline/jline/3.5.1/org/jline/reader/impl/completer/ArgumentCompleter.html) invokes a child completer, so individual completers do not need to know about argument parsing semantics.
+[ArgumentCompleter](https://static.javadoc.io/org.jline/jline/3.13.2/org/jline/reader/impl/completer/ArgumentCompleter.html) invokes a child completer, so individual completers do not need to know about argument parsing semantics.
 
 ```java
 completer = new ArgumentCompleter(
@@ -29,13 +29,13 @@ Each completer will be used to complete the n-th word on the command line.  Whet
 
 ## File completers
 
-[FileNameCompleter](https://static.javadoc.io/org.jline/jline/3.5.1/org/jline/builtins/Completers.FileNameCompleter.html) &ndash; returns matching paths (directories or files) as a collection of [Path](https://docs.oracle.com/javase/8/docs/api/java/nio/file/Path.html?is-external=true). `DirectoriesCompleter` and `FilesCompleter` are specialized subclasses.
+[FileNameCompleter](https://static.javadoc.io/org.jline/jline/3.13.2/org/jline/builtins/Completers.FileNameCompleter.html) &ndash; returns matching paths (directories or files) as a collection of [Path](https://docs.oracle.com/javase/8/docs/api/java/nio/file/Path.html?is-external=true). `DirectoriesCompleter` and `FilesCompleter` are specialized subclasses.
 
-[DirectoriesCompleter](https://static.javadoc.io/org.jline/jline/3.5.1/org/jline/builtins/Completers.DirectoriesCompleter.html) &ndash; returns matching directories as a collection of [Path](https://docs.oracle.com/javase/8/docs/api/java/nio/file/Path.html?is-external=true).
+[DirectoriesCompleter](https://static.javadoc.io/org.jline/jline/3.13.2/org/jline/builtins/Completers.DirectoriesCompleter.html) &ndash; returns matching directories as a collection of [Path](https://docs.oracle.com/javase/8/docs/api/java/nio/file/Path.html?is-external=true).
 
-[FilesCompleter](https://static.javadoc.io/org.jline/jline/3.5.1/org/jline/builtins/Completers.FilesCompleter.html) &ndash; returns matching files as a collection of [Path](https://docs.oracle.com/javase/8/docs/api/java/nio/file/Path.html?is-external=true).
+[FilesCompleter](https://static.javadoc.io/org.jline/jline/3.13.2/org/jline/builtins/Completers.FilesCompleter.html) &ndash; returns matching files as a collection of [Path](https://docs.oracle.com/javase/8/docs/api/java/nio/file/Path.html?is-external=true).
 
-The file completers can be customized using the two options `Option.AUTO_PARAM_SLASH` and `Option.AUTO_REMOVE_SLASH` which both defaults to `true`.
+The file completers can be customized using the three options `Option.AUTO_PARAM_SLASH` (`true`),  `Option.AUTO_REMOVE_SLASH` (`true`) and `Option.USE_FORWARD_SLASH` (`false`). Options default values are shown in parenthesis.
 
 ```java
 completer = new DirectoriesCompleter(session.currentDir());
@@ -43,7 +43,7 @@ completer = new DirectoriesCompleter(session.currentDir());
 
 ## EnumCompleter
 
-The [EnumCompleter](https://static.javadoc.io/org.jline/jline/3.5.1/org/jline/reader/impl/completer/EnumCompleter.html) returns a list of candidates based on an `Enum` names.
+The [EnumCompleter](https://static.javadoc.io/org.jline/jline/3.13.2/org/jline/reader/impl/completer/EnumCompleter.html) returns a list of candidates based on an `Enum` names.
 
 ```java
 completer = new EnumCompleter(MyEnum.class);
@@ -51,7 +51,7 @@ completer = new EnumCompleter(MyEnum.class);
 
 ## NullCompleter
 
-The [NullCompleter](https://static.javadoc.io/org.jline/jline/3.5.1/org/jline/reader/impl/completer/NullCompleter.html) returns no candidates.
+The [NullCompleter](https://static.javadoc.io/org.jline/jline/3.13.2/org/jline/reader/impl/completer/NullCompleter.html) returns no candidates.
 
 ```java
 completer = NullCompleter.INSTANCE;
@@ -59,7 +59,7 @@ completer = NullCompleter.INSTANCE;
 
 ## StringsCompleter
 
-The [StringsCompleter](https://static.javadoc.io/org.jline/jline/3.5.1/org/jline/reader/impl/completer/StringsCompleter.html) returns a list of candidates based on a static list of strings.
+The [StringsCompleter](https://static.javadoc.io/org.jline/jline/3.13.2/org/jline/reader/impl/completer/StringsCompleter.html) returns a list of candidates based on a static list of strings.
 
 ```java
 completer = new StringsCompleter("foo", "bar", "baz");
@@ -67,7 +67,7 @@ completer = new StringsCompleter("foo", "bar", "baz");
 
 ## RegexCompleter
 
-The [RegexCompleter](https://static.javadoc.io/org.jline/jline/3.5.1/org/jline/builtins/Completers.RegexCompleter.html) delegates to several other completers depending on a given regular expression.
+The [RegexCompleter](https://static.javadoc.io/org.jline/jline/3.13.2/org/jline/builtins/Completers.RegexCompleter.html) delegates to several other completers depending on a given regular expression.
 
 ```java
 Map<String, Completer> comp = new HashMap<>();
@@ -82,7 +82,7 @@ completer = new Completers.RegexCompleter("C1 C11* C12+ | C2 C21* C22+", comp::g
 
 ## TreeCompleter
 
-The [TreeCompleter](https://static.javadoc.io/org.jline/jline/3.5.1/org/jline/builtins/Completers.TreeCompleter.html) completes commands based on a tree structure.
+The [TreeCompleter](https://static.javadoc.io/org.jline/jline/3.13.2/org/jline/builtins/Completers.TreeCompleter.html) completes commands based on a tree structure.
 
 ```java
 completer = new TreeCompleter(
@@ -92,10 +92,41 @@ completer = new TreeCompleter(
         node("Option2"),
         node("Option3")));
 ```
+## OptionCompleter
+
+The [OptionCompleter](https://static.javadoc.io/org.jline/jline/3.13.2/org/jline/builtins/Completers.OptionCompleter.html) completes command's arguments and options. It is meant to use as a child completer of the `ArgumentCompleter`.
+
+```java
+completer = new ArgumentCompleter(
+    new StringsCompleter("Command1"),
+    new OptionCompleter(Arrays.asList(new StringsCompleter("p1", "p11"),
+                                      new StringsCompleter("p2", "p22"),
+                                      NullCompleter.INSTANCE)),
+                        this::commandOptions
+                        1));   // OptionCompleter position in ArgumentCompleter List
+```
+
+## SystemCompleter
+
+The [SystemCompleter](https://static.javadoc.io/org.jline/jline/3.13.2/org/jline/builtins/Completers.SystemCompleter.html) is an other completer aggregate. 
+
+```java
+Builtins builtins = new Builtins(workDir, configPath, widgetCreator);
+SystemCompleter systemCompleter = builtins.compileCompletor(); // builtins commands completers
+systemCompleter.add("command1", command1Completer);            // add command1 completer
+systemCompleter.add(appSystemCompleter);		       // add other app commands completers
+systemCompleter.compile();                                     // prepare it for Linereader
+LineReader reader = LineReaderBuilder.builder()
+                    .terminal(terminal).parser(parser)
+                    .completer(systemCompleter)
+                    .build();
+builtins.setLineReader(reader);                                // to complite set builtins lineReader
+
+```
 
 ## Completer
 
-The [Completer](https://static.javadoc.io/org.jline/jline/3.5.1/org/jline/builtins/Completers.Completer.html) can be used to provide a full-blown completer based on a [CompletionEnvironment](https://static.javadoc.io/org.jline/jline/3.5.1/org/jline/builtins/Completers.CompletionEnvironment.html) implementation which itself associate a command with a [CompletionData](https://static.javadoc.io/org.jline/jline/3.5.1/org/jline/builtins/Completers.CompletionData.html) object.
+The [Completer](https://static.javadoc.io/org.jline/jline/3.13.2/org/jline/builtins/Completers.Completer.html) can be used to provide a full-blown completer based on a [CompletionEnvironment](https://static.javadoc.io/org.jline/jline/3.5.1/org/jline/builtins/Completers.CompletionEnvironment.html) implementation which itself associate a command with a [CompletionData](https://static.javadoc.io/org.jline/jline/3.13.2/org/jline/builtins/Completers.CompletionData.html) object.
 
 An example of the `Completer` usage can be found in the [gogo/jline integration](https://github.com/apache/felix/blob/trunk/gogo/jline/src/main/java/org/apache/felix/gogo/jline/Shell.java#L318-L345) which allows [adding completion](https://github.com/apache/felix/blob/trunk/gogo/jline/src/main/resources/gosh_profile#L92-L101) easily at runtime using the built-in scripting langage.
 
@@ -103,20 +134,20 @@ An example of the `Completer` usage can be found in the [gogo/jline integration]
 
 ## Completion options
 
-- [INSERT_TAB](https://static.javadoc.io/org.jline/jline/3.5.1/org/jline/reader/LineReader.Option.html#INSERT_TAB) specifies if hitting `<tab>` at the beginning of the line will insert a tab or trigger completion
-- [COMPLETE_IN_WORD](https://static.javadoc.io/org.jline/jline/3.5.1/org/jline/reader/LineReader.Option.html#COMPLETE_IN_WORD) 
-- [AUTO_GROUP](https://static.javadoc.io/org.jline/jline/3.5.1/org/jline/reader/LineReader.Option.html#AUTO_GROUP) 
-- [AUTO_MENU](https://static.javadoc.io/org.jline/jline/3.5.1/org/jline/reader/LineReader.Option.html#AUTO_MENU) 
-- [AUTO_LIST](https://static.javadoc.io/org.jline/jline/3.5.1/org/jline/reader/LineReader.Option.html#AUTO_LIST) 
-- [RECOGNIZE_EXACT](https://static.javadoc.io/org.jline/jline/3.5.1/org/jline/reader/LineReader.Option.html#RECOGNIZE_EXACT) 
-- [GROUP](https://static.javadoc.io/org.jline/jline/3.5.1/org/jline/reader/LineReader.Option.html#GROUP) 
-- [CASE_SENSITIVE](https://static.javadoc.io/org.jline/jline/3.5.1/org/jline/reader/LineReader.Option.html#CASE_SENSITIVE) 
-- [LIST_AMBIGUOUS](https://static.javadoc.io/org.jline/jline/3.5.1/org/jline/reader/LineReader.Option.html#LIST_AMBIGUOUS) 
-- [LIST_PACKED](https://static.javadoc.io/org.jline/jline/3.5.1/org/jline/reader/LineReader.Option.html#LIST_PACKED) 
-- [LIST_ROWS_FIRST](https://static.javadoc.io/org.jline/jline/3.5.1/org/jline/reader/LineReader.Option.html#LIST_ROWS_FIRST) 
-- [MENU_COMPLETE](https://static.javadoc.io/org.jline/jline/3.5.1/org/jline/reader/LineReader.Option.html#INSERT_TAB) 
+- [INSERT_TAB](https://static.javadoc.io/org.jline/jline/3.13.2/org/jline/reader/LineReader.Option.html#INSERT_TAB) specifies if hitting `<tab>` at the beginning of the line will insert a tab or trigger completion
+- [COMPLETE_IN_WORD](https://static.javadoc.io/org.jline/jline/3.13.2/org/jline/reader/LineReader.Option.html#COMPLETE_IN_WORD) 
+- [AUTO_GROUP](https://static.javadoc.io/org.jline/jline/3.13.2/org/jline/reader/LineReader.Option.html#AUTO_GROUP) 
+- [AUTO_MENU](https://static.javadoc.io/org.jline/jline/3.13.2/org/jline/reader/LineReader.Option.html#AUTO_MENU) 
+- [AUTO_LIST](https://static.javadoc.io/org.jline/jline/3.13.2/org/jline/reader/LineReader.Option.html#AUTO_LIST) 
+- [RECOGNIZE_EXACT](https://static.javadoc.io/org.jline/jline/3.13.2/org/jline/reader/LineReader.Option.html#RECOGNIZE_EXACT) 
+- [GROUP](https://static.javadoc.io/org.jline/jline/3.13.2/org/jline/reader/LineReader.Option.html#GROUP) 
+- [CASE_SENSITIVE](https://static.javadoc.io/org.jline/jline/3.13.2/org/jline/reader/LineReader.Option.html#CASE_SENSITIVE) 
+- [LIST_AMBIGUOUS](https://static.javadoc.io/org.jline/jline/3.13.2/org/jline/reader/LineReader.Option.html#LIST_AMBIGUOUS) 
+- [LIST_PACKED](https://static.javadoc.io/org.jline/jline/3.13.2/org/jline/reader/LineReader.Option.html#LIST_PACKED) 
+- [LIST_ROWS_FIRST](https://static.javadoc.io/org.jline/jline/3.13.2/org/jline/reader/LineReader.Option.html#LIST_ROWS_FIRST) 
+- [MENU_COMPLETE](https://static.javadoc.io/org.jline/jline/3.13.2/org/jline/reader/LineReader.Option.html#INSERT_TAB) 
 
 ## Completion variables
 
-- [DISABLE_COMPLETION](https://static.javadoc.io/org.jline/jline/3.5.1/org/jline/reader/LineReader.html#DISABLE_COMPLETION)
-- [LIST_MAX](https://static.javadoc.io/org.jline/jline/3.5.1/org/jline/reader/LineReader.html#LIST_MAX)
+- [DISABLE_COMPLETION](https://static.javadoc.io/org.jline/jline/3.13.2/org/jline/reader/LineReader.html#DISABLE_COMPLETION)
+- [LIST_MAX](https://static.javadoc.io/org.jline/jline/3.13.2/org/jline/reader/LineReader.html#LIST_MAX)
