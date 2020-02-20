@@ -94,17 +94,19 @@ completer = new TreeCompleter(
 ```
 ## OptionCompleter
 
-The [OptionCompleter](https://static.javadoc.io/org.jline/jline/3.13.2/org/jline/builtins/Completers.OptionCompleter.html) completes command's arguments and options. It is meant to use as a child completer of the `ArgumentCompleter`.
+The [OptionCompleter](https://static.javadoc.io/org.jline/jline/3.13.3/org/jline/builtins/Completers.OptionCompleter.html) completes command's arguments and options. It is meant to use as a child completer of the `ArgumentCompleter`.
 
 ```java
 completer = new ArgumentCompleter(
     new StringsCompleter("Command1"),
-    new OptionCompleter(Arrays.asList(new StringsCompleter("p1", "p11"),
-                                      new StringsCompleter("p2", "p22"),
-                                      NullCompleter.INSTANCE)),
-                        this::commandOptions
+    new OptionCompleter(Arrays.asList(
+                            new StringsCompleter("p1", "p11"),  // first arg completer
+                            new StringsCompleter("p2", "p22"),  // second arg completer
+                            NullCompleter.INSTANCE)),
+                        this::commandOptions                    // option descriptions
                         1));   // OptionCompleter position in ArgumentCompleter List
 ```
+where `this::commandOptions` is Java functional interface `Function<String,Collection<OptDesc>>`. The function String parameter is command name and it will return command option descriptions ([OptDesc](https://static.javadoc.io/org.jline/jline/3.13.3/org/jline/builtins/Completers.OptDesc.html)).
 
 ## SystemCompleter
 
