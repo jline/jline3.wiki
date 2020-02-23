@@ -12,4 +12,4 @@ JLine prints command/method descriptions and syntax errors on status bar. In add
 
 <a href="https://asciinema.org/a/281827?t=10" target="_blank"><img src="https://asciinema.org/a/281827.png" width="400" /></a>
 
-Details, see [REPL Support](REPL-Support)
+Details, see [Language REPL Support](Language-REPL-Support)
