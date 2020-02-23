@@ -6,7 +6,7 @@ It suggests commands as you type based on command completer data and/or command 
 
 Details, see [Autosuggestions](Autosuggestions)
 
-## REPL Support
+## Language REPL Support
 
 JLine prints command/method descriptions and syntax errors on status bar. In addition, the location of the error in the input area is highlighted.
 
