@@ -9,7 +9,7 @@ JLine is distributed under the [BSD License](http://www.opensource.org/licenses/
 ## Demos
 
 * [Autosuggestions](Demos#autosuggestions)
-* [Language REPL Support](Demos#repl-support)
+* [Language REPL Support](Demos#language-repl-support)
 
 ## Documentation
 
