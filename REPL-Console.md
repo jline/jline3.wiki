@@ -1,4 +1,4 @@
-Builtin support for console variables, scripts, custom pipes and widgets.
+Builtin support for console variables, scripts, custom pipes, widgets and object printing.
 
 <a href="https://asciinema.org/a/304009?t=10&speed=2" target="_blank"><img src="https://asciinema.org/a/304009.png" width="400" /></a>
 
@@ -6,9 +6,9 @@ Builtin support for console variables, scripts, custom pipes and widgets.
 
 ### Interfaces
 
-1. `ScriptEngine` manages JVM scripting language variables and script execution.
-2. `ConsoleEngine` extends `CommandRegistry` interface. Manages console variables, console script execution and object printing. `ConsoleEngineImpl` have implementation of console commands: `show`, `del`, `prnt`, `pipe`, `alias`, `unalias` and `slurp`.
-3. `SystemRegistry` extends `CommandRegistry` interface. Aggregates `CommandRegisteries`, compile command pipe lines and dispatch command executions to the command registeries. `SystemRegistryImpl`implements commands: `help` and `exit` .
+1. [ScriptEngine](https://www.javadoc.io/doc/org.jline/jline/latest/org/jline/reader/ScriptEngine.html) manages JVM scripting language variables and script execution.
+2. [ConsoleEngine](https://www.javadoc.io/doc/org.jline/jline/latest/org/jline/builtins/ConsoleEngine.html) extends [CommandRegistry](https://www.javadoc.io/doc/org.jline/jline/latest/org/jline/builtins/CommandRegistry.html) interface. Manages console variables, console script execution and object printing. [ConsoleEngineImpl](https://www.javadoc.io/doc/org.jline/jline/latest/org/jline/builtins/ConsoleEngineImpl.html) have implementation of console commands: `show`, `del`, `prnt`, `pipe`, `alias`, `unalias` and `slurp`.
+3. [SystemRegistry](https://www.javadoc.io/doc/org.jline/jline/latest/org/jline/builtins/SystemRegistry.html) extends [CommandRegistry](https://www.javadoc.io/doc/org.jline/jline/latest/org/jline/builtins/CommandRegistry.html) interface. Aggregates `CommandRegisteries`, compile command pipe lines and dispatch command executions to the command registeries. [SystemRegistryImpl](https://www.javadoc.io/doc/org.jline/jline/latest/org/jline/builtins/SystemRegistryImpl.html) implements commands: `help` and `exit` .
 
 ### Variables
 
@@ -21,7 +21,7 @@ Builtin support for console variables, scripts, custom pipes and widgets.
 - `_` the last result of the command execution
 - `exception` the last exception
 - `output` redirected print output if command also returns value
-- `_args` parameter list of the groovy script. This is to be used inside a script.
+- `_args` command parameter list for the groovy script. This is to be used inside a script.
 - `_buffer` closure that will call `lineReader.getBuffer()`, available for widget functions.
 - `_reader` `lineReader`, available for widget functions
 - `_widget` closure that will call `lineReader.callWidget()`, available for widget functions
@@ -68,7 +68,7 @@ Application commands can be executed inside a script using a statements like
 The main purpose of the pipes is to make things more concise and create a more familiar REPL console for those who have used to work in bash/zsh.
 Pipe operator implementation has been inspired by  [Ammonite](https://ammonite.io/#Extensions). 
 
-#### Builtins pipe operators
+#### Builtin pipe operators
 
 **Output redirection**
 
@@ -113,7 +113,7 @@ true
 
 **Flip pipe operator**
 
-Flip pipe operator ` |; ` flips around the command and argument: 
+The flip pipe operator ` |; ` flips around the command and argument: 
 
 ```
 groovy-repl> widget -l |; prnt -s JSON
@@ -181,6 +181,5 @@ keymap '^[^x' test-widget
 REPL [demo implemention](https://github.com/jline/jline3/blob/master/demo/src/main/java/org/jline/demo/Repl.java) and [sample scripts](https://github.com/jline/jline3/blob/master/demo/src/main/scripts). To run the demo, simply use the following command after having build JLine
 
 ```
-# groovy REPL
 ./build repl
 ```
