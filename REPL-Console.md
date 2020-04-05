@@ -15,9 +15,9 @@ Builtin support for console variables, scripts, custom pipes, widgets and object
 #### Reserved variable names
 
 - `PATH` a list of directories from where scripts are searched
-- `NANORC` `nanorc` configuration file
-- `PRNT_OPTIONS` `prnt` command default options
-- `CONSOLE_OPTIONS` console options
+- `NANORC` [nanorc](https://github.com/jline/jline3/wiki/Highlighting-and-parsing#nano-syntaxhighlighter) configuration file
+- [`PRNT_OPTIONS`](https://github.com/jline/jline3/wiki/REPL-Console-Customization#prnt_options) `prnt` command default options
+- [`CONSOLE_OPTIONS`](https://github.com/jline/jline3/wiki/REPL-Console-Customization#console_options) console options
 - `_` the last result of the command execution
 - `exception` the last exception
 - `output` redirected print output if command also returns value
@@ -55,13 +55,13 @@ Implementation brings in life two type of scripts: [console](https://github.com/
 ####  Console scripts
 
 Script parameters are accessed inside a script as usual using the variables `$1`, `$2`, `$3`, and so on.
-In console script application commands are entered just like you do interactively. Note that inside a code block command line must be either of the forms `:command arg1 arg2` or `var=:command arg1 arg2`. Use `exit` command to exit and return value from script. Console scripts cannot be used in pipes.
+In console script application commands are entered just like you do interactively. Note that inside a code block command line must be either of the forms `:command arg1 arg2` or `var=:command arg1 arg2`. Use `exit` command to exit and return value from script. Console scripts have two built-in options: `-?` for script help and `-v` for verbose execution. Console script output cannot be redirected.
 
 ####  Groovy scripts
 
 A temporary list variable `_args` will be created to assign command parameters to the script.
 Application commands can be executed inside a script using a statements like
-`SystemRegistry.get().invoke('prnt', '-s', 'JSON', map)`
+`SystemRegistry.get().invoke('prnt', '-s', 'JSON', map)`. Groovy scripts have built-in help option `-?`.
 
 ### Pipes and output redirection
 
@@ -167,11 +167,11 @@ In widget function you will have available temporary variables: `_reader` (`line
 # create test-widget and bind it to ctrl-alt-x
 # It will read widget name from buffer and execute it
 #
-def _testWidget() {
+def testWidget() {
     def name = _buffer().toString().split('\\s+')[0]
     _widget "$name"
 }
-widget -N test-widget _testWidget 
+widget -N test-widget testWidget 
 keymap '^[^x' test-widget
 
 ```
