@@ -173,8 +173,8 @@ def testWidget() {
 }
 widget -N test-widget testWidget 
 keymap '^[^x' test-widget
-
 ```
+See the same example using [Java](Using-line-readers#example).
 
 ### REPL Demo
 
