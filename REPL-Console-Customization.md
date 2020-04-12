@@ -33,7 +33,7 @@ A map that contains console options:
 
 #### NANORC 
 
-The command `prnt` can use [nanorc](https://github.com/jline/jline3/wiki/Highlighting-and-parsing#nano-syntaxhighlighter) syntax configuration files to highlight object output. The *nanorc* configuration file is searched from
+The command `prnt` can use [Nano SyntaxHighlighter](https://github.com/jline/jline3/wiki/Highlighting-and-parsing#nano-syntaxhighlighter) to highlight object output. The *nanorc* configuration file is searched from
 
 1. `ConfigurationPath`: *jnanorc* file is first looked from the user-config path, if the file is not found then it is looked from the application-config path.
 2.  *NANORC* console variable: full name of the *nanorc* file
