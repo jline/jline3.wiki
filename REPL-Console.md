@@ -47,6 +47,19 @@ age  10
 groovy-repl> prnt ${user}.name
 Pippo
 ```
+Note that command object parameters can also be written directly using either Groovy object notation or JSON:
+```
+groovy-repl> prnt -s JSON [user:'pippo',age:10]
+{
+    "user": "pippo",
+    "age": 10
+}
+groovy-repl> prnt -s JSON {user:pippo,age:10}
+{
+    "user": "pippo",
+    "age": 10
+}
+```
 
 ### Scripts
 
@@ -156,7 +169,7 @@ pipe grep '.collect{it.toString()}.findAll{it=~/' '/}'
 alias null '|& identity{}' 
 alias xargs '|; %{0} %{1} %{2} %{3} %{4} %{5} %{6} %{7} %{8} %{9}'
 ```
-Note that pipe line alias value must start with known pipe operator.
+Note that pipe line alias value starts with known pipe operator.
 
 ### Widgets
 
