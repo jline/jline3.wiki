@@ -16,6 +16,9 @@ alias xargs '|; %{0} %{1} %{2} %{3} %{4} %{5} %{6} %{7} %{8} %{9}'
 
 ```
 
+##### ${*parameter*}
+Expands to the *parameter*. When there is no *parameter*. ${*parameter*} expand to nothing.
+
 ##### ${*parameter:-word*}
 If *parameter* is unset or null, the expansion of *word* is substituted. Otherwise, the value of *parameter* is substituted. 
 
