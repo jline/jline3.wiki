@@ -37,7 +37,7 @@ Builtin support for console variables, scripts, custom pipes, widgets and object
 
 #### Variable expansion
 
-Substitute variable reference with its value. Examples:
+[Variable expansion](Variable-expansion) substitutes variable reference with its value. Examples:
 ```
 groovy-repl> # create a map and print it
 groovy-repl> user=[name:'Pippo',age:10]
