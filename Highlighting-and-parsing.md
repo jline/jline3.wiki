@@ -1,19 +1,19 @@
-The `LineReader` can be given an implementation of the [Highlighter](https://static.javadoc.io/org.jline/jline/3.13.2/org/jline/reader/Highlighter.html) and [Parser](https://static.javadoc.io/org.jline/jline/3.13.2/org/jline/reader/Parser.html) interfaces which are responsible for highlightning and parsing of the command line.
+The `LineReader` can be given an implementation of the [Highlighter](https://static.javadoc.io/org.jline/jline/latest/org/jline/reader/Highlighter.html) and [Parser](https://static.javadoc.io/org.jline/jline/latest/org/jline/reader/Parser.html) interfaces which are responsible for highlighting and parsing of the command line.
 
 # Builtin highlighters
 
 ## DefaultHighlighter
 
-[DefaultHighlighter](https://static.javadoc.io/org.jline/jline/3.13.2/org/jline/reader/impl/DefaultHighlighter.html) is JLine provided implementation of `Highlighter` interface.
+[DefaultHighlighter](https://static.javadoc.io/org.jline/jline/latest/org/jline/reader/impl/DefaultHighlighter.html) is JLine provided implementation of `Highlighter` interface.
 
 ## Nano SyntaxHighlighter
 
-[SyntaxHighlighter](https://static.javadoc.io/org.jline/jline/3.13.2/org/jline/builtins/Nano.SyntaxHighlighter.html) is a JLine implementation of [nanorc](https://www.nano-editor.org/dist/latest/nanorc.5.html) syntax highlighter that works with standard nanorc [syntaxfiles](https://github.com/scopatz/nanorc). 
+[SyntaxHighlighter](https://static.javadoc.io/org.jline/jline/latest/org/jline/builtins/Nano.SyntaxHighlighter.html) is a JLine implementation of [nanorc](https://www.nano-editor.org/dist/latest/nanorc.5.html) syntax highlighter that works with standard nanorc [syntaxfiles](https://github.com/scopatz/nanorc). 
 
-JLine supported keywords: the **syntax**, **color**, and **icolor** are used to define syntax highlighting rules for different text patterns. Other nanorc keywords are quietly ignored.
+JLine supported keywords: the **syntax**, **color**, and **icolor** are used to define syntax highlighting rules for different text patterns. Other nanorc keywords are quietly ignored. 
 
 ### JLine extension: 
-To the commands **color** and **icolor** first parameter has been added *style* field.
+To the commands **color** and **icolor** first parameter has been added *style* field. For fields *fgcolor* and *bgcolor* in addition to the color names (see below) `SyntaxHighlighter` support also number codes 0-255.
 
 **color** *fgcolor,bgcolor,style ...*
 
