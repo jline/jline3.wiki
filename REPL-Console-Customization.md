@@ -1,5 +1,7 @@
 REPL console is customized by using init script, config files and console variables.  In order to work correctly some JLine commands and configurations require that application [ConfigurationPath](https://www.javadoc.io/doc/org.jline/jline/latest/org/jline/reader/ConfigurationPath.html) has been set in application startup.
 
+![objectHighlight](https://user-images.githubusercontent.com/6079480/82119120-3a6a3800-977c-11ea-8420-c28252443880.jpg)
+
 ## Console
 
 ### Init script
