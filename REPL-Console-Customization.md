@@ -31,7 +31,7 @@ A map that contains console options:
 - **PRNT_COLORS** string variable that defines `prnt` command output highlighting.
 - **docs**  a `map<regex, url>`. Command `doc` configuration. If command parameter full class name matches `regex` the javadoc url will be constructed and open in the browser.
 - **maxValueNames** maximum number of pipeline names that are persisted so that they can be reused in later sessions. Pipeline names are used by `PipelineCompleter` to offer tab completions.
-- **no-splittedOutput** as a default `ConsoleEngine` will split multiline command output to the String array. This will facilate the use  of pipe operations. 
+- **no-splittedOutput** as a default `ConsoleEngine` will split multiline command output to the String array. This will facilitate the use  of pipe operations. 
 - **trace**  `ConsoleEngine` trace level. Valid values: 0 - 2. Default value 0 (no trace).
 
 
@@ -108,6 +108,6 @@ default = "th=1;34:rn=1;34:mk=1;34:em=31:vs=32"
 
 #### Object printing
 
-In addition to the *PRNT_OPTIONS* variable `prnt` command has two other highlight options used for object printing: *highlightValue* (see above) and *valueStyle*. Option *valueStyle* use [Nano SyntaxHighlighter](https://github.com/jline/jline3/wiki/Highlighting-and-parsing#nano-syntaxhighlighter) and it will be applied only to the strings that do not have spaces or are enclosed by quotes or any type of parenthesis.
+In addition to the *PRNT_COLORS* variable `prnt` command has two other highlight options used for object printing: *highlightValue* (see above) and *valueStyle*. Option *valueStyle* use [Nano SyntaxHighlighter](https://github.com/jline/jline3/wiki/Highlighting-and-parsing#nano-syntaxhighlighter) and it will be applied only to the strings that do not have spaces or are enclosed by quotes or any type of parenthesis.
 
 In highlighting the first will be performed *highlightValue* option and after only if the value is not highlighted will be applied *valueStyle* option.
