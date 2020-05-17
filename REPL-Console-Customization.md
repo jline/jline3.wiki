@@ -65,7 +65,7 @@ In addition to the `prnt` command options REPL console print method has some 'hi
 
 #### COLORS environment variables
 
-*COLORS* (*HELP_COLORS*, *LS_COLORS* and *PRNT_COLORS*) can be defined either in *CONSOLE_OPTIONS* map or as a terminal variables. *COLORS* terminal variable will be used only in a case when the variable is not defined in *CONSOLE_OPTIONS* map. JLine system default will be used when *COLORS* variable is not defined.
+*COLORS* (*HELP_COLORS*, *LS_COLORS* and *PRNT_COLORS*) can be defined either in *CONSOLE_OPTIONS* map or as shell environment variables. *COLORS* environment variable will be used only in a case when the variable is not defined in *CONSOLE_OPTIONS* map. JLine system default will be used when *COLORS* variable is not defined.
 
 COLORS environment variables are a colon separated list of *key=colour* pairs, where *color* is semicolon separated list of color codes that in its full extend is defined as *style*;*fgcolor*;*bgcolor*
 
