@@ -11,11 +11,11 @@ Has implementation of JLine builtin commands: `history`, `keymap`, `less`, `nano
 
 ## SystemRegistry
 
-Aggregates `CommandRegisteries`, compile command pipe lines and dispatch command executions to the command registeries. [SystemRegistryImpl](https://www.javadoc.io/doc/org.jline/jline/latest/org/jline/builtins/SystemRegistryImpl.html) implements commands: `exit` and `help`.
+Aggregates `CommandRegisteries`, compile command pipe lines and dispatch command executions to the command registeries. [SystemRegistryImpl](https://github.com/jline/jline3/blob/master/console/src/main/java/org/jline/console/impl/SystemRegistryImpl.java) implements commands: `exit` and `help`.
 
 ## ConsoleEngine
 
- Manages console variables, console script execution and object printing. [ConsoleEngineImpl](https://www.javadoc.io/doc/org.jline/jline/latest/org/jline/builtins/ConsoleEngineImpl.html) have implementation of console commands: `alias`, `del`, `doc`, `pipe`, `prnt`, `show`, `slurp` and `unalias`.  `ConsoleEngineImpl` implements [Printer](https://github.com/jline/jline3/blob/master/reader/src/main/java/org/jline/console/Printer.java) interface to facilitate highlighted object printing and add support for widget creation using command `widget -N `*new-widget*.
+ Manages console variables, console script execution and object printing. [ConsoleEngineImpl](https://github.com/jline/jline3/blob/master/console/src/main/java/org/jline/console/impl/ConsoleEngineImpl.html) have implementation of console commands: `alias`, `del`, `doc`, `pipe`, `prnt`, `show`, `slurp` and `unalias`.  `ConsoleEngineImpl` implements [Printer](https://github.com/jline/jline3/blob/master/reader/src/main/java/org/jline/console/Printer.java) interface to facilitate highlighted object printing and add support for widget creation using command `widget -N `*new-widget*.
  
  `ConsoleEngineImpl` requires an optional JLine maven dependency
  
