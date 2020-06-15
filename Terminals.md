@@ -26,6 +26,18 @@ or
 The `TerminalBuilder` will figure out the current Operating System and which actual `Terminal` implementation to use.
 The builder can be further customised in particular to handle signals, see [Signal support](#signal_support).
 
+Note, that it is possible to force `Terminal` by using environment variable `TERM`. JLine has available the following `Terminal`s:
+
+OS/Terminal | Terminals
+------------|-----------  
+ANSI        | ansi
+Dumb        | dumb, dumb-color
+rxvt        | rxvt, rxvt-basic, rxvt-unicode, rxvt-unicode-256color
+Screen      | screen, screen-256color
+ConEmu      | windows-conemu
+Windows     | windows, windows-256color, windows-vtp
+xterm       | xterm, xterm-256color
+
 ## Virtual terminals
 
 Virtual terminals are used when there's no OS terminal to wrap.  A common use case is when setting up some kind of server with SSH or Telnet support.  Each incoming connection will need a virtual terminal.
