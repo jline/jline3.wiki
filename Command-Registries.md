@@ -11,11 +11,11 @@ Has implementation of JLine builtin commands: `history`, `keymap`, `less`, `nano
 
 ## SystemRegistry
 
-Aggregates `CommandRegisteries`, compile command pipe lines and dispatch command executions to the command registeries. [SystemRegistryImpl](https://github.com/jline/jline3/blob/master/console/src/main/java/org/jline/console/impl/SystemRegistryImpl.java) implements commands: `exit` and `help`.
+Aggregates `CommandRegisteries`, compile command pipe lines and dispatch command executions to the command registeries. In addition it compiles command `completer` for `ReadLine` and provides implemention of `commandDescription()` method for auto suggestion widgets. [SystemRegistryImpl](https://github.com/jline/jline3/blob/master/console/src/main/java/org/jline/console/impl/SystemRegistryImpl.java) implements commands: `exit` and `help`.
 
 ## ConsoleEngine
 
- Manages console variables, console script execution and object printing. [ConsoleEngineImpl](https://github.com/jline/jline3/blob/master/console/src/main/java/org/jline/console/impl/ConsoleEngineImpl.html) have implementation of console commands: `alias`, `del`, `doc`, `pipe`, `prnt`, `show`, `slurp` and `unalias`.  `ConsoleEngineImpl` implements [Printer](https://github.com/jline/jline3/blob/master/reader/src/main/java/org/jline/console/Printer.java) interface to facilitate highlighted object printing and add support for widget creation using command `widget -N `*new-widget*.
+ Manages console variables, console script execution and object printing. [ConsoleEngineImpl](https://github.com/jline/jline3/blob/master/console/src/main/java/org/jline/console/impl/ConsoleEngineImpl.html) have implementation of console commands: `alias`, `del`, `doc`, `pipe`, `prnt`, `show`, `slurp` and `unalias`.  `ConsoleEngineImpl` has `println()` method to facilitate highlighted object printing and adds support for widget creation using command `widget -N `*new-widget*.
  
  `ConsoleEngineImpl` requires an optional JLine maven dependency
  
@@ -85,6 +85,11 @@ JLine has two demos that uses command registries one with ConsoleEngine and Groo
     SystemRegistryImpl systemRegistry = new SystemRegistryImpl(parser, terminal, Repl::workDir, configPath);
     systemRegistry.register("groovy", new GroovyCommand(scriptEngine, consoleEngine));
     systemRegistry.setCommandRegistries(consoleEngine, builtins, myCommands);
+    //
+    // set scriptEngine statement completer and description method to systemRegistry (JLine version > 3.15.0)
+    //
+    systemRegistry.addCompleter(scriptEngine.getScriptCompleter());
+    systemRegistry.setScriptDescription(scriptEngine::scriptDescription);
     //
     // LineReader
     //
