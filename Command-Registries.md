@@ -78,7 +78,10 @@ JLine has two demos that uses command registries one with ConsoleEngine and Groo
     //
     ConfigurationPath configPath = new ConfigurationPath(appConfig, userConfig);
     GroovyEngine scriptEngine = new GroovyEngine();
-    ConsoleEngineImpl consoleEngine = new ConsoleEngineImpl(scriptEngine, Repl::workDir, configPath);
+    Printer printer = new DefaultPrinter(scriptEngine, configPath);
+    ConsoleEngineImpl consoleEngine = new ConsoleEngineImpl(scriptEngine
+                                                          , printer
+                                                          , Repl::workDir, configPath);
     Builtins builtins = new Builtins(Repl::workDir, configPath
                                   , (String fun)-> {return new ConsoleEngine.WidgetCreator(consoleEngine, fun);});
     MyCommands myCommands = new MyCommands(Repl::workDir);
