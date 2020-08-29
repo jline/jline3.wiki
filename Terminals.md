@@ -23,19 +23,18 @@ or
                           .build();
 ```
 
-The `TerminalBuilder` will figure out the current Operating System and which actual `Terminal` implementation to use.
-The builder can be further customised in particular to handle signals, see [Signal support](#signal_support).
+The `TerminalBuilder` will figure out the current Operating System and which actual `Terminal` implementation to use. Note that on the Windows platform you need to have either [Jansi or JNA](https://github.com/jline/jline3#jansi-vs-jna) library in your classpath.
 
-Note, that it is possible to force `Terminal` by using environment variable `TERM`. JLine has available the following `Terminal`s:
+The builder can be further customised in particular to handle signals, see [Signal support](#signal_support) and Infocmp terminal type. Terminal type can be customized using environment variable `TERM`. JLine has available the following terminal types:
 
-OS/Terminal | Terminals
+OS/Terminal | Infocmp terminal type
 ------------|-----------  
 ANSI        | ansi
 Dumb        | dumb, dumb-color
 rxvt        | rxvt, rxvt-basic, rxvt-unicode, rxvt-unicode-256color
 Screen      | screen, screen-256color
-ConEmu      | windows-conemu
-Windows     | windows, windows-256color, windows-vtp
+Windows/ConEmu      | windows-conemu
+Windows/cmd     | windows, windows-256color, windows-vtp
 xterm       | xterm, xterm-256color
 
 ## Virtual terminals
