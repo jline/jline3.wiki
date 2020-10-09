@@ -44,7 +44,7 @@ Create test-widget that read widget name from `LineReader` buffer and execute it
     import org.jline.reader.LineReader;
     import org.jline.reader.Reference;
 
-    public static class MyWidgets extends org.jline.builtins.Widgets {
+    public static class MyWidgets extends org.jline.widget.Widgets {
         private LineReader reader;
         
         public MyWidgets(LineReader reader) {
