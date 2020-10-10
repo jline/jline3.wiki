@@ -14,10 +14,10 @@ It suggests commands as you type based on command completer data and/or command 
 
 Details, see [Autosuggestions](Autosuggestions)
 
-## Language REPL Support
+## Groovy Language REPL
 
-JLine prints command/method descriptions and syntax errors on status bar. In addition, the location of the error in the input area is highlighted.
+Methods, meta methods, Groovy indentifiers and fields completion.
 
-<a href="https://asciinema.org/a/281827?t=10" target="_blank"><img src="https://asciinema.org/a/281827.png" width="400" /></a>
+<a href="https://asciinema.org/a/363278?t=15&speed=2" target="_blank"><img src="https://asciinema.org/a/363278.png" width="400" /></a>
 
-Details, see [Language REPL Support](Language-REPL-Support)
+Details, see [Groovy Language REPL](Groovy-language-REPL)
