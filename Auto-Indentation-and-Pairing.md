@@ -61,7 +61,7 @@ This plugin provides `autopair-toggle` widget that toggles between enabled/disab
 
 Command line auto indentation has been implemented in `DefaultParser` and  `LineReaderImpl` classes.
 
-<a href="https://asciinema.org/a/274728?t=10" target="_blank"><img src="https://asciinema.org/a/274728.png" width="400" /></a>
+<a href="https://asciinema.org/a/274728?t=10" target="_blank"><img src="https://asciinema.org/a/274728.svg" width="400" /></a>
 
 #### Java
 
