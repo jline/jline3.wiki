@@ -12,18 +12,20 @@ Groovy language REPL offers 1) tab completions for identifiers, variables, packa
 
 A map that contains Groovy configuration options:
 
-- **allClassesCompletion** boolean. If `true` then completions are offered also for protected and private classes. Default `false`. 
-- **allConstructorsCompletion** boolean. If `true` then completions are offered also for protected and private constructors. Default `false`. 
-- **allFieldsCompletion** boolean. If `true` then completions are offered also for protected and private fields. Default `false`. 
-- **allMethodsCompletion** boolean. If `true` then completions are offered also for protected and private methods. Default `false`. 
-- **canonicalNames** boolean. If `true` canonical name types are used in method signatures. Default `false`. 
-- **GROOVY_COLORS** string variable that defines highlighting of error messages on status bar. Default value `ti=1;34:me=31`.
-- **identifiersCompletion** boolean. If `true` then completions are offered also for Groovy identifiers. Default `false`. 
-- **metaMethodsCompletion** boolean. If `true` then completions are offered also Groovy meta methods. Default `false`. 
-- **nanorcSyntax** nanorc syntaxfile. Used for methods signature highlighting. Default `classpath:/org/jline/groovy/java.nanorc`
-- **nanorcValue**  nanorc syntaxfile. Used by groovy commands `grab` and `inspect`. Default `classpath:/org/jline/groovy/gron.nanorc`
-- **noSyntaxCheck** boolean. If `true` then statement syntax will not be checked while writing statement. Default `false`.
-- **restrictedCompletion** boolean. If `true` then no completions are offered for chained (meta) methods. Default `false`.
+option key | value type | description | default value
+---------|-------|-----------|----------------
+**allClassesCompletion** | Boolean  | If `true` then completions are offered also for protected and private classes.| `false` 
+ **allConstructorsCompletion** | Boolean| If `true` then completions are offered also for protected and private constructors.| `false` 
+**allFieldsCompletion**| Boolean| If `true` then completions are offered also for protected and private fields|`false` 
+**allMethodsCompletion**| Boolean| If `true` then completions are offered also for protected and private methods| `false`
+**canonicalNames** |Boolean| If `true` canonical name types are used in method signatures |`false`
+**GROOVY_COLORS**| String|variable that defines highlighting of error messages on status bar| `ti=1;34:me=31`
+**identifiersCompletion**| Boolean| If `true` then completions are offered also for Groovy identifiers |`false`
+**metaMethodsCompletion**| Boolean| If `true` then completions are offered also Groovy meta methods |`false`
+**nanorcSyntax**|String| nanorc syntaxfile. Used for methods signature highlighting|`classpath:/org/jline/groovy/java.nanorc`
+**nanorcValue**|String|  nanorc syntaxfile. Used by groovy commands `grab` and `inspect`|`classpath:/org/jline/groovy/gron.nanorc`
+**noSyntaxCheck**| Boolean|If `true` then statement syntax will not be checked while writing statement|`false`
+**restrictedCompletion**| Boolean| If `true` then no completions are offered for chained (meta) methods|`false`
 
 
 ## Object Cloner
