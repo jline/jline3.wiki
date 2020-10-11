@@ -4,7 +4,7 @@ _[Fish](http://fishshell.com/)-like autosuggestions for JLine._
 
 [AutosuggestionWidgets](https://www.javadoc.io/doc/org.jline/jline/latest/org/jline/builtins/Widgets.AutosuggestionWidgets.html) suggests commands as you type based on command history.
 
-<a href="https://asciinema.org/a/274582?t=10" target="_blank"><img src="https://asciinema.org/a/274582.png" width="800" /></a>
+<a href="https://asciinema.org/a/274582?t=10" target="_blank"><img src="https://asciinema.org/a/274582.svg" width="800" /></a>
 
 *Note:* Because 'a muted gray color' was not rendered correctly by asciinema the suggestions on above recording are colored in 'magenta'. 
 
@@ -40,7 +40,7 @@ This plugin provides `autosuggest-toggle` widget that toggles between enabled/di
 
 [TailTipWidgets](https://www.javadoc.io/doc/org.jline/jline/latest/org/jline/builtins/Widgets.TailTipWidgets.html) suggests commands as you type based on command completer data and/or command arguments and options descriptions.
 
-<a href="https://asciinema.org/a/274600?t=15" target="_blank"><img src="https://asciinema.org/a/274600.png" width="400" /></a>
+<a href="https://asciinema.org/a/274600?t=15" target="_blank"><img src="https://asciinema.org/a/274600.svg" width="400" /></a>
 
 *Note:* Because 'a muted gray color' was not rendered correctly by asciinema the suggestions on above recording are colored in 'magenta'. 
 
