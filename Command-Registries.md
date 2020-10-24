@@ -2,7 +2,6 @@ JLine provides [CommandRegistry](https://github.com/jline/jline3/blob/master/con
 
 JLine `CommandRegistry` implementations: [Builtins](https://github.com/jline/jline3/blob/master/console/src/main/java/org/jline/console/impl/Builtins.java), [GroovyCommand](https://github.com/jline/jline3/blob/master/groovy/src/main/java/org/jline/script/GroovyCommand.java), [ConsoleEngineImpl](https://github.com/jline/jline3/blob/master/console/src/main/java/org/jline/console/impl/ConsoleEngineImpl.java) and [SystemRegistryImpl](https://github.com/jline/jline3/blob/master/console/src/main/java/org/jline/console/impl/SystemRegistryImpl.java). 
 
-
 ![GroovyCommandRegistry](https://user-images.githubusercontent.com/6079480/82140598-35ff5700-9830-11ea-8ea3-a300d473905e.jpg)
 
 ## Builtins
@@ -17,7 +16,7 @@ Aggregates `CommandRegisteries`, compile command pipe lines and dispatch command
 
  Manages console variables, console script execution and object printing. [ConsoleEngineImpl](https://github.com/jline/jline3/blob/master/console/src/main/java/org/jline/console/impl/ConsoleEngineImpl.html) have implementation of console commands: `alias`, `del`, `doc`, `pipe`, `prnt`, `show`, `slurp` and `unalias`.  `ConsoleEngineImpl` has `println()` method to facilitate highlighted object printing and adds support for widget creation using command `widget -N `*new-widget*.
  
- `ConsoleEngineImpl` requires an optional JLine maven dependency
+ `ConsoleEngineImpl` requires an implementation of `ScriptEngine` interface. `GroovyEngine` is JLine implemention of `ScriptEngine` interface. `GroovyEngine` maven dependency
  
 ```
 <dependency>
