@@ -1,4 +1,4 @@
-REPL console is customized by using init script, config files and console variables.  In order to work correctly some JLine commands and configurations require that application [ConfigurationPath](https://www.javadoc.io/doc/org.jline/jline/latest/org/jline/reader/ConfigurationPath.html) has been set in application startup.
+REPL console is customized by using init script, config files and console variables.  In order to work correctly some JLine commands and configurations require that application [ConfigurationPath](https://www.javadoc.io/doc/org.jline/jline/latest/org.jline/org/jline/builtins/ConfigurationPath.html) has been set in application startup.
 
 ![objectHighlight](https://user-images.githubusercontent.com/6079480/82119120-3a6a3800-977c-11ea-8420-c28252443880.jpg)
 
@@ -6,7 +6,7 @@ REPL console is customized by using init script, config files and console variab
 
 ### Init script
 
-Application console enviroment is initialized using [SystemRegistry](https://www.javadoc.io/doc/org.jline/jline/latest/org/jline/builtins/SystemRegistry.html) method `initialize(File initScript)`. Initialization script can be used to create:
+Application console enviroment is initialized using [SystemRegistry](https://www.javadoc.io/doc/org.jline/jline/latest/org.jline/org/jline/console/SystemRegistry.html) method `initialize(File initScript)`. Initialization script can be used to create:
 
 1. [custom pipes](https://github.com/jline/jline3/wiki/REPL-Console#pipes-and-output-redirection)
 2. command and pipe aliases
