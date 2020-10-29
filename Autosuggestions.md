@@ -2,7 +2,7 @@
 
 _[Fish](http://fishshell.com/)-like autosuggestions for JLine._
 
-[AutosuggestionWidgets](https://www.javadoc.io/doc/org.jline/jline/latest/org/jline/builtins/Widgets.AutosuggestionWidgets.html) suggests commands as you type based on command history.
+[AutosuggestionWidgets](https://www.javadoc.io/doc/org.jline/jline/latest/org.jline/org/jline/widget/AutosuggestionWidgets.html) suggests commands as you type based on command history.
 
 <a href="https://asciinema.org/a/274582?t=10" target="_blank"><img src="https://asciinema.org/a/274582.svg" width="800" /></a>
 
