@@ -1,7 +1,7 @@
 
 ## AutopairWidgets
 A simple plugin that auto-closes, deletes and skips over matching delimiters in
-JLine. [AutopairWidgets](https://www.javadoc.io/doc/org.jline/jline/latest/org/jline/builtins/Widgets.AutopairWidgets.html) has been ported to JLine/java from [zsh-autopair](https://github.com/hlissner/zsh-autopair/).
+JLine. [AutopairWidgets](https://www.javadoc.io/doc/org.jline/jline/latest/org.jline/org/jline/widget/AutopairWidgets.html) has been ported to JLine/java from [zsh-autopair](https://github.com/hlissner/zsh-autopair/).
 
 #### Java
 
