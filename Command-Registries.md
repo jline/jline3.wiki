@@ -6,15 +6,15 @@ JLine `CommandRegistry` implementations: [Builtins](https://github.com/jline/jli
 
 ## Builtins
 
-Has implementation of JLine builtin commands: `history`, `keymap`, `less`, `nano`, `setopt`, `setvar` , `ttop`, `unsetopt` and  `widget`.
+Builtins has implementation of JLine builtin commands: `history`, `keymap`, `less`, `nano`, `setopt`, `setvar` , `ttop`, `unsetopt` and  `widget`.
 
 ## SystemRegistry
 
-Aggregates `CommandRegisteries`, compile command pipe lines and dispatch command executions to the command registeries. In addition it compiles command `completer` for `ReadLine` and provides implemention of `commandDescription()` method for auto suggestion widgets. [SystemRegistryImpl](https://github.com/jline/jline3/blob/master/console/src/main/java/org/jline/console/impl/SystemRegistryImpl.java) implements commands: `exit` and `help`.
+SystemRegistry aggregates `CommandRegisteries`, compile command pipe lines and dispatch command executions to the command registeries. In addition it compiles command `completer` for `ReadLine` and provides implemention of `commandDescription()` method for auto suggestion widgets. [SystemRegistryImpl](https://github.com/jline/jline3/blob/master/console/src/main/java/org/jline/console/impl/SystemRegistryImpl.java) implements commands: `exit` and `help`.
 
 ## ConsoleEngine
 
- Manages console variables, console script execution and object printing. [ConsoleEngineImpl](https://github.com/jline/jline3/blob/master/console/src/main/java/org/jline/console/impl/ConsoleEngineImpl.html) have implementation of console commands: `alias`, `del`, `doc`, `pipe`, `prnt`, `show`, `slurp` and `unalias`.  `ConsoleEngineImpl` has `println()` method to facilitate highlighted object printing and adds support for widget creation using command `widget -N `*new-widget*.
+ ConsoleEngine manages console variables, console script execution and object printing. [ConsoleEngineImpl](https://github.com/jline/jline3/blob/master/console/src/main/java/org/jline/console/impl/ConsoleEngineImpl.html) have implementation of console commands: `alias`, `del`, `doc`, `pipe`, `prnt`, `show`, `slurp` and `unalias`.  `ConsoleEngineImpl` has `println()` method to facilitate highlighted object printing and adds support for widget creation using command `widget -N `*new-widget*.
  
  `ConsoleEngineImpl` requires an implementation of `ScriptEngine` interface. `GroovyEngine` is JLine implemention of `ScriptEngine` interface. `GroovyEngine` maven dependency
  
@@ -41,7 +41,7 @@ that depence from two groovy libraries:
 
 ## GroovyCommand
 
-Implements commands `console`, `grab` and `inspect`. 
+`GroovyCommand` implements commands `console`, `grab` and `inspect`. 
 `GroovyCommand` requires an optional JLine maven dependency
 
 ```
@@ -70,7 +70,7 @@ and command `grab`
 
 ## Examples
 
-JLine has two demos that uses command registries one with ConsoleEngine and Groovy dependencies: [Repl](https://github.com/jline/jline3/blob/master/demo/src/main/java/org/jline/demo/Repl.java) and an other without [Graal](https://github.com/jline/jline3/blob/master/demo/src/main/java/org/jline/demo/Graal.java).
+JLine has two demos that uses command registries one with ConsoleEngine and Groovy dependencies: [Repl](https://github.com/jline/jline3/blob/master/demo/src/main/java/org/jline/demo/Repl.java) and an other without [Graal](https://github.com/jline/jline3/blob/master/graal/src/main/java/org/jline/demo/graal/Graal.java).
 ```java
     //
     // ScriptEngine and command registeries
@@ -116,7 +116,7 @@ JLine has two demos that uses command registries one with ConsoleEngine and Groo
     //
     new TailTipWidgets(reader, systemRegistry::commandDescription, 5, TipType.COMPLETER);
     KeyMap<Binding> keyMap = reader.getKeyMaps().get("main");
-    keyMap.bind(new Reference("tailtip-toggle"), KeyMap.alt("s"));
+    keyMap.bind(new Reference(Widgets.TAILTIP_TOGGLE), KeyMap.alt("s"));
     systemRegistry.initialize(Paths.get(root, "init.jline").toFile());
     //
     // REPL-loop
