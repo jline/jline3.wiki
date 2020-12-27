@@ -117,7 +117,7 @@ Builtins builtins = new Builtins(workDir, configPath, widgetCreator);
 SystemCompleter systemCompleter = builtins.compileCompletor(); // builtins commands completers
 systemCompleter.add("command1", command1Completer);            // add command1 completer
 systemCompleter.add(appSystemCompleter);		       // add other app commands completers
-systemCompleter.compile();                                     // prepare it for Linereader
+systemCompleter.compile();                                     // prepare it for LineReader
 LineReader reader = LineReaderBuilder.builder()
                     .terminal(terminal).parser(parser)
                     .completer(systemCompleter)
@@ -144,6 +144,7 @@ An example of the `Completer` usage can be found in the [gogo/jline integration]
 - [AUTO_LIST](https://static.javadoc.io/org.jline/jline/latest/org.jline/org/jline/reader/LineReader.Option.html#AUTO_LIST) 
 - [RECOGNIZE_EXACT](https://static.javadoc.io/org.jline/jline/latest/org.jline/org/jline/reader/LineReader.Option.html#RECOGNIZE_EXACT) 
 - [GROUP](https://static.javadoc.io/org.jline/jline/latest/org.jline/org/jline/reader/LineReader.Option.html#GROUP) 
+- [GROUP_PERSIST](https://static.javadoc.io/org.jline/jline/latest/org.jline/org/jline/reader/LineReader.Option.html#GROUP_PERSIST) 
 - [CASE_SENSITIVE](https://static.javadoc.io/org.jline/jline/latest/org.jline/org/jline/reader/LineReader.Option.html#CASE_SENSITIVE) 
 - [LIST_AMBIGUOUS](https://static.javadoc.io/org.jline/jline/latest/org.jline/org/jline/reader/LineReader.Option.html#LIST_AMBIGUOUS) 
 - [LIST_PACKED](https://static.javadoc.io/org.jline/jline/latest/org.jline/org/jline/reader/LineReader.Option.html#LIST_PACKED) 
@@ -154,3 +155,4 @@ An example of the `Completer` usage can be found in the [gogo/jline integration]
 
 - [DISABLE_COMPLETION](https://static.javadoc.io/org.jline/jline/latest/org.jline/org/jline/reader/LineReader.html#DISABLE_COMPLETION)
 - [LIST_MAX](https://static.javadoc.io/org.jline/jline/latest/org.jline/org/jline/reader/LineReader.html#LIST_MAX)
+- [MENU_LIST_MAX](https://static.javadoc.io/org.jline/jline/latest/org.jline/org/jline/reader/LineReader.html#MENU_LIST_MAX)
