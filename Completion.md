@@ -134,10 +134,13 @@ An example of the `Completer` usage can be found in the [gogo/jline integration]
 
 # Customization
 
+![](https://user-images.githubusercontent.com/6079480/104835088-6d814000-58a4-11eb-9c06-759470c117b0.png) 
+
 ## Completion options
 
 - [INSERT_TAB](https://static.javadoc.io/org.jline/jline/latest/org.jline/org/jline/reader/LineReader.Option.html#INSERT_TAB) specifies if hitting `<tab>` at the beginning of the line will insert a tab or trigger completion
 - [COMPLETE_IN_WORD](https://static.javadoc.io/org.jline/jline/latest/org.jline/org/jline/reader/LineReader.Option.html#COMPLETE_IN_WORD) 
+- [COMPLETE_MATCHER_CAMELCASE](https://static.javadoc.io/org.jline/jline/latest/org.jline/org/jline/reader/LineReader.Option.html#) 
 - [AUTO_GROUP](https://static.javadoc.io/org.jline/jline/latest/org.jline/org/jline/reader/LineReader.Option.html#AUTO_GROUP) 
 - [AUTO_MENU](https://static.javadoc.io/org.jline/jline/latest/org.jline/org/jline/reader/LineReader.Option.html#AUTO_MENU) 
 - [AUTO_MENU_LIST](https://static.javadoc.io/org.jline/jline/latest/org.jline/org/jline/reader/LineReader.Option.html#AUTO_MENU_LIST) 
