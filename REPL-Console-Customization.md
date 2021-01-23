@@ -1,6 +1,6 @@
 REPL console is customized by using init script, config files and console variables.  In order to work correctly some JLine commands and configurations require that application [ConfigurationPath](https://www.javadoc.io/doc/org.jline/jline/latest/org.jline/org/jline/builtins/ConfigurationPath.html) has been set in application startup.
 
-![objectHighlight](https://user-images.githubusercontent.com/6079480/82119120-3a6a3800-977c-11ea-8420-c28252443880.jpg)
+![objectHighlight](https://user-images.githubusercontent.com/6079480/104835122-a91c0a00-58a4-11eb-8ed4-6657bbe9d128.png)
 
 ## Console
 
@@ -67,7 +67,7 @@ In addition to the `prnt` command options REPL console print method has some 'hi
 
 *COLORS* (*HELP_COLORS*, *LS_COLORS* and *PRNT_COLORS*) can be defined either in *CONSOLE_OPTIONS* map or as shell environment variables. *COLORS* environment variable will be used only in a case when the variable is not defined in *CONSOLE_OPTIONS* map. JLine system default will be used when *COLORS* variable is not defined.
 
-COLORS environment variables are a colon separated list of *key=colour* pairs, where *color* is semicolon separated list of color codes that in its full extend is defined as *style*;*fgcolor*;*bgcolor*
+COLORS environment variables are a colon separated list of *key=colour* pairs, where *color* is semicolon separated list of color codes that in its full extend is defined as *style*;*fgcolor*;*bgcolor*. In addition to the standard *color* format JLine support also [nanorc extension format](https://github.com/jline/jline3/wiki/Highlighting-and-parsing#jline-extension). The extension format will be applied only in a case when *color* does not conform the standard format.
 
 #### HELP_COLORS keys
 
@@ -96,12 +96,13 @@ default = "ti=1;34:co=1:ar=3:op=33"
 
 #### PRNT_COLORS keys
 
-default = "th=1;34:rn=1;34:mk=1;34:em=31:vs=32"
+default = "th=1;34:rn=1;34:rs=,~grey15:mk=1;34:em=31:vs=32"
 
  Key | Comment 
 ------|---------------
 **th** | table header
 **rn** | row numbers
+**rs** | row style
 **mk** |map keys
 **em** |error message
 **vs** |script line output when executing console script using -v option
