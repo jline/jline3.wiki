@@ -60,6 +60,7 @@ In addition to the `prnt` command options REPL console print method has some 'hi
 - **mapSimilarity** default value 0.8 i.e. if at least of 4 of the 5 results map keys match with reference key set the result will be printed out as a table.
 - **objectToMap**, a `map<class, function>`. Overrides the `ScriptEngine` `toMap()` method.
 - **objectToString**, a `map<class, function>`. Overrides the `ScriptEngine` `toString()` method.
+- **valueStyleAll**, highlight all values also strings with spaces. DEFAULT: highlight only strings without spaces or enclosed by quotes or brackets.
 
 ## Highlighting
 
@@ -109,6 +110,6 @@ default = "th=1;34:rn=1;34:rs=,~grey15:mk=1;34:em=31:vs=32"
 
 #### Object printing
 
-In addition to the *PRNT_COLORS* variable `prnt` command has two other highlight options used for object printing: *highlightValue* (see above) and *valueStyle*. Option *valueStyle* use [Nano SyntaxHighlighter](https://github.com/jline/jline3/wiki/Highlighting-and-parsing#nano-syntaxhighlighter) and it will be applied only to the strings that do not have spaces or are enclosed by quotes or any type of parenthesis.
+In addition to the *PRNT_COLORS* variable `prnt` command has two other highlight options used for object printing: *highlightValue* (see above) and *valueStyle*. Option *valueStyle* use [Nano SyntaxHighlighter](https://github.com/jline/jline3/wiki/Highlighting-and-parsing#nano-syntaxhighlighter) and as default it will be applied only to the strings that do not have spaces or are enclosed by quotes or any type of parenthesis, see *valueStyleAll* option above.
 
 In highlighting the first will be performed *highlightValue* option and after only if the value is not highlighted will be applied *valueStyle* option.
