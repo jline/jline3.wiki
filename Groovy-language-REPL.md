@@ -26,6 +26,7 @@ option key | value type | description | default value
 **nanorcValue**|String|  nanorc syntaxfile. Used by groovy commands `grab` and `inspect`|`classpath:/org/jline/groovy/gron.nanorc`
 **noSyntaxCheck**| Boolean|If `true` then statement syntax will not be checked while writing statement|`false`
 **restrictedCompletion**| Boolean| If `true` then no completions are offered for chained (meta) methods|`false`
+**syntheticMethodsCompletion**| Boolean | If `true` then completions are offered also for synthetic methods|`false`
 
 
 ## Object Cloner
