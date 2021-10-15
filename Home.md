@@ -15,6 +15,7 @@ JLine is distributed under the [BSD License](http://www.opensource.org/licenses/
 
 ## Documentation
 
+* [Vocabulary](Vocabulary)
 * [Terminals](Terminals)
 * [LineReader](LineReader)
 * [Completion](Completion)
