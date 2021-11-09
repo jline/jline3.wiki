@@ -45,11 +45,9 @@ Create test-widget that read widget name from `LineReader` buffer and execute it
     import org.jline.reader.Reference;
 
     public static class MyWidgets extends org.jline.widget.Widgets {
-        private LineReader reader;
         
         public MyWidgets(LineReader reader) {
             super(reader);
-            this.reader = reader;
             addWidget("test-widget", this::testWidget);
             getKeyMap().bind(new Reference("test-widget"), alt(ctrl('X')));
         }
