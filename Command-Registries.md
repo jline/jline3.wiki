@@ -6,7 +6,7 @@ JLine `CommandRegistry` implementations: [Builtins](https://github.com/jline/jli
 
 ## Builtins
 
-Builtins has implementation of JLine builtin commands: `history`, `keymap`, `less`, `nano`, `setopt`, `setvar` , `ttop`, `unsetopt` and  `widget`.
+Builtins has implementation of JLine builtin commands: `colors`, `highlighter`, `history`, `keymap`, `less`, `nano`, `setopt`, `setvar` , `ttop`, `unsetopt` and  `widget`.
 
 ## SystemRegistry
 
@@ -41,7 +41,7 @@ that depence from two groovy libraries:
 
 ## GroovyCommand
 
-`GroovyCommand` implements commands `console`, `grab` and `inspect`. 
+`GroovyCommand` implements commands `classloader`, `console`, `grab` and `inspect`. 
 `GroovyCommand` requires an optional JLine maven dependency
 
 ```
