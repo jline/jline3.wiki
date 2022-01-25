@@ -6,31 +6,27 @@ Both `nano` and `less` commands can be customized using [nanorc](https://www.nan
 ```java
 ConfigurationPath configPath = new ConfigurationPath(Paths.get("/pub/myApp"),   // application-wide settings
                        Paths.get(System.getProperty("user.home"), ".myApp"));   // user-specific settings
-Builtins builtins = new Builtins(Paths.get(""), configPath, null);
-SystemCompleter systemCompleter = builtins.compileCompleters();
-systemCompleter.compile();
+
+Supplier<Path> workDir = () -> Paths.get("");
+Builtins builtins = new Builtins(workDir, configPath, null);
+SystemRegistry systemRegistry = new SystemRegistry(parser, terminal, workDir, configPath);
+systemRegistry.setCommandRegistries(builtins);
 
 LineReader reader = LineReaderBuilder.builder()
                     .terminal(terminal)
-                    .completer(systemCompleter)
+                    .completer(systemRegistry.completer())
                     .parser(parser)
                     .build();
+
 builtins.setLineReader(reader);
 while (true) {
     try {
+        systemRegistry.cleanUp();         // delete temporary variables and reset output streams
         String line = reader.readLine(prompt, rightPrompt, (MaskingCallback) null, null);
-        ParsedLine pl = reader.getParser().parse(line, 0);
-        String[] argv = pl.words().subList(1, pl.words().size()).toArray(new String[0]);
-        String cmd = Parser.getCommand(pl.word());
-        if (builtins.hasCommand(cmd)) {
-            builtins.execute(cmd, argv, System.in, System.out, System.err);
-        }
+        Object result = systemRegistry.execute(line);
         .....
         .....
         .....
-    }
-    catch (HelpException e) {
-        HelpException.highlight(e.getMessage(), HelpException.defaultStyle()).print(terminal);
     }
     catch (UserInterruptException e) {
         // Ignore
@@ -39,9 +35,10 @@ while (true) {
         return;
     }
     catch (Exception e) {
-        System.out.println(e.getMessage());
+        systemRegistry.trace(e);          // print exception and save it to console variable
     }
  }
+
 ```
 
 ### Options
@@ -62,6 +59,14 @@ set autoindent
 set tempfile
 set historylog search.log
 ```
+
+### Theme system
+
+JLine version > 3.21.0
+
+[Theme system](https://github.com/jline/jline3/wiki/Theme-System) allows highlight rules to be specified in terms of token type names, mixins and parser configurations, instead of hard-coded colors in nanorc files. Optional theme system configuration is set by adding '**theme** theme-system-file' command in `jnanorc`/`jlessrc` configuration files.
+
+Theme system idea has been copied from [YSakhno/nanorc](https://github.com/YSakhno/nanorc) and adopted to JLine.
 
 ### Syntax highlight
 
