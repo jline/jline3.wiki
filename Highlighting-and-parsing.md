@@ -50,13 +50,5 @@ The first color style in a list will define the foreground color and subsequent 
 ConfigurationPath configPath = new ConfigurationPath(Paths.get("/pub/myApp"),   // application-wide settings
                        Paths.get(System.getProperty("user.home"), ".myApp"));   // user-specific settings
 SyntaxHighlighter javaSyntax = SyntaxHighlighter.build(configPath.getConfig("jnanorc"), "Java");
-AttributedString as = javaSyntax.highlight("public AttributedString highlight(String string)")
-//
-// to highlight a long string you should split it in order to avoid StackOverFlowError
-// https://bugs.java.com/bugdatabase/view_bug.do?bug_id=6337993 
-//
-SyntaxHighlighter jsonSyntax = SyntaxHighlighter.build(configPath.getConfig("jnanorc"), "JSON");
-for (String s: longString.split("\n")) {
-    jsonSyntax.highlight(s).println(terminal);
-}
+javaSyntax.highlight("public AttributedString highlight(String string)").println(terminal);
 ```
