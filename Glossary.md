@@ -32,7 +32,7 @@ A program, function, or method that takes arguments and formats them to help you
 ### ANSI
 
 Since computer can only understand numbers, we need a way for it to understand text.
-ANSI is one way to let numbers represent letters. It can do a little more than this though what they call escape codes.
+ANSI is one way to let numbers represent letters. It can do a little more than this through what they call escape codes.
 
 ### Escape Codes
 
