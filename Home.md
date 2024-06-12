@@ -21,6 +21,7 @@ JLine is distributed under the [BSD License](http://www.opensource.org/licenses/
 * [Completion](Completion)
 * [Highlighting and parsing](Highlighting%20and%20parsing)
 * [Logging](Logging)
+* [Diagnostic](Diagnostic)
 
 ## Forums
 
