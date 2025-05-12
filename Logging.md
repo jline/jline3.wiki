@@ -1,3 +1,6 @@
+> ℹ️ **Info:** The JLine wiki content has been integrated into the new [web site](https://jline.org). 
+> The wiki won't be updated anymore.
+
 JLine uses the [`java.util.logging`](https://docs.oracle.com/javase/8/docs/api/java/util/logging/package-summary.html) framework for logging.
 
 It uses a single logger named `org.jline` and all access to this logger is done through the [`org.jline.utils.Log`](https://github.com/jline/jline3/blob/master/terminal/src/main/java/org/jline/utils/Log.java) class.
