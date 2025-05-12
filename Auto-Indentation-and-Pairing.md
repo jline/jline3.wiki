@@ -1,3 +1,5 @@
+> ℹ️ **Info:** The JLine wiki content has been integrated into the new [web site](https://jline.org). 
+> The wiki won't be updated anymore.
 
 ## AutopairWidgets
 A simple plugin that auto-closes, deletes and skips over matching delimiters in
