@@ -1,3 +1,6 @@
+> ℹ️ **Info:** The JLine wiki content has been integrated into the new [web site](https://jline.org). 
+> The wiki won't be updated anymore.
+
 ## Customization
 Both `nano` and `less` commands can be customized using [nanorc](https://www.nano-editor.org/dist/latest/nanorc.5.html) like configuration files: `jnanorc` and `jlessrc`.
 
