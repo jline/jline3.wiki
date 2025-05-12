@@ -1,3 +1,6 @@
+> ℹ️ **Info:** The JLine wiki content has been integrated into the new [web site](https://jline.org). 
+> The wiki won't be updated anymore.
+
 ## AutosuggestionWidgets
 
 _[Fish](http://fishshell.com/)-like autosuggestions for JLine._
