@@ -1,3 +1,6 @@
+> ℹ️ **Info:** The JLine wiki content has been integrated into the new [web site](https://jline.org). 
+> The wiki won't be updated anymore.
+
 When raising an issue or trying to understand what's going wrong when creating a terminal, you may want, especially when dealing with system terminals, to run the diagnosis tool below and paste the output in the bug entry.
 
 ## JLine
