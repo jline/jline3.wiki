@@ -1,3 +1,6 @@
+> ℹ️ **Info:** The JLine wiki content has been integrated into the new [web site](https://jline.org). 
+> The wiki won't be updated anymore.
+
 # History
 
 JLine history lets users reuse commands they've entered before.
