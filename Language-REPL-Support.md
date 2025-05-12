@@ -1,3 +1,6 @@
+> ℹ️ **Info:** The JLine wiki content has been integrated into the new [web site](https://jline.org). 
+> The wiki won't be updated anymore.
+
 JLine prints command/method descriptions and syntax errors on status bar. In addition, the location of the error in the input area is highlighted.
 
 <a href="https://asciinema.org/a/281827?t=10&speed=2" target="_blank"><img src="https://asciinema.org/a/281827.svg" width="400" /></a>
