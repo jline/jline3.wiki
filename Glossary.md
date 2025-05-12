@@ -1,3 +1,6 @@
+> ℹ️ **Info:** The JLine wiki content has been integrated into the new [web site](https://jline.org). 
+> The wiki won't be updated anymore.
+
 To help you understand jline3 here are some vocabulary terms you should know. This info was taken from the sites bellow listed in sources.
 
 ### Terminal
