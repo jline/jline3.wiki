@@ -1,3 +1,6 @@
+> ℹ️ **Info:** The JLine wiki content has been integrated into the new [web site](https://jline.org). 
+> The wiki won't be updated anymore.
+
 Completion is one key feature of JLine.
 Completion is usually triggered by the `tab` key and can be used to complete commands, options or parameters.  The `LineReader` can be given an implementation of the [Completer](https://static.javadoc.io/org.jline/jline/latest/org.jline/org/jline/reader/Completer.html) interface which is responsible for returning list of completion [Candidate](https://static.javadoc.io/org.jline/jline/latest/org.jline/org/jline/reader/Candidate.html). 
 `Completer`s can be combined into a hierarchy to actually form a complete completion system.
