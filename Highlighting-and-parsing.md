@@ -1,3 +1,6 @@
+> ℹ️ **Info:** The JLine wiki content has been integrated into the new [web site](https://jline.org). 
+> The wiki won't be updated anymore.
+
 The `LineReader` can be given an implementation of the [Highlighter](https://static.javadoc.io/org.jline/jline/latest/org.jline/org/jline/reader/Highlighter.html) and [Parser](https://static.javadoc.io/org.jline/jline/latest/org.jline/org/jline/reader/Parser.html) interfaces which are responsible for highlighting and parsing of the command line.
 
 # Builtin highlighters
